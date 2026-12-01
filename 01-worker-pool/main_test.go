@@ -63,6 +63,7 @@ func breakableProcessor(n int) (func(Job) error, *int, *atomic.Int64) {
 }
 
 func TestRun(t *testing.T) {
+	t.Parallel()
 	jobs := []Job{"j", "o", "b", "i", "s", "b", "a", "d"}
 	maxWorkers := 2
 
@@ -108,6 +109,7 @@ func TestRunWithError(t *testing.T) {
 }
 
 func TestRunThousandJobs(t *testing.T) {
+	t.Parallel()
 	var jobs []Job
 	maxWorkers := 4
 
