@@ -99,7 +99,7 @@ func getOrders(rawQuery string) (OrdersResponse, error) {
 		return OrdersResponse{}, fmt.Errorf("decode: %w", err)
 	}
 	return resp, nil
-}rj
+}
 
 func assertOrdersEqual(t *testing.T, got, want []Order) {
 	t.Helper()
