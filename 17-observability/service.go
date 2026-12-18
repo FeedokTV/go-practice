@@ -53,13 +53,12 @@ func writeError(w http.ResponseWriter, status int, msg string) {
 }
 
 type ObservableService struct {
-	log           *slog.Logger // better to use generic interface, but here we keep it like this
-	pool          *pgxpool.Pool
-	reg           *prometheus.Registry
-	requests      *prometheus.CounterVec
-	duration      *prometheus.HistogramVec
-	tracer        trace.Tracer
-	traceProvider *trace.TracerProvider
+	log      *slog.Logger // better to use generic interface, but here we keep it like this
+	pool     *pgxpool.Pool
+	reg      *prometheus.Registry
+	requests *prometheus.CounterVec
+	duration *prometheus.HistogramVec
+	tracer   trace.Tracer
 }
 
 func NewObservableService(log *slog.Logger, pool *pgxpool.Pool) *ObservableService {
