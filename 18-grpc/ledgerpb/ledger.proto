@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package ledger;
+
+option go_package = "go-practice/18-grpc/ledgerpb";
+
+service Ledger {
+    rpc DepositBalance (DepositBalanceRequest) returns (DepositBalanceResponse) {}
+    rpc GetBalance (GetBalanceRequest) returns (GeBalanceResponse) {}
+}
+
+message DepositBalanceRequest {
+    string id = 1;
+    int64 amount = 2;
+}
+
+message DepositBalanceResponse {
+    bool successfull = 1;
+}
+
+message GetBalanceRequest {
+    string id = 1;
+}
+
+message GeBalanceResponse {
+    int64 balance = 1;
+}
