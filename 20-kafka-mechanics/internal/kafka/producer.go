@@ -53,12 +53,12 @@ func (p *Producer) Run(ctx context.Context) error {
 func (p *Producer) send(userId string) error {
 	event, err := domain.GenerateEvent(userId)
 	if err != nil {
-		return fmt.Errorf("generate event: %w", err)
+		return fmt.Errorf("generate event: %v", err)
 	}
 
 	value, err := json.Marshal(event)
 	if err != nil {
-		return fmt.Errorf("marshal event: %w", err)
+		return fmt.Errorf("marshal event: %v", err)
 	}
 
 	record := &kgo.Record{Topic: topic, Key: []byte(event.ID), Value: value}
@@ -74,9 +74,6 @@ func (p *Producer) onDelivery(r *kgo.Record, err error) {
 		p.logger.Error("error sending message to kafka", slog.Any("error", err))
 		return
 	}
-	// p.logger.Debug("sent user action",
-	// 	slog.String("key", string(r.Key)),
-	// 	slog.Int("partition", int(r.Partition)))
 }
 
 func (p *Producer) flush() error {

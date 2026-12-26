@@ -12,20 +12,25 @@ import (
 	"golang.org/x/sync/errgroup"
 
 	"go-practice/20-kafka-mechanics/internal/kafka"
-	"go-practice/20-kafka-mechanics/internal/logging"
 )
 
 func main() {
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelDebug}))
+	slog.SetDefault(logger)
+
+	if err := run(logger); err != nil {
+		logger.Error("run failed", slog.Any("error", err))
+		os.Exit(1)
+	}
+}
+
+func run(logger *slog.Logger) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	logger := logging.SetupLogger()
-	slog.SetDefault(logger)
-
 	connStr, ok := os.LookupEnv("KAFKA_TEST_BROKERS")
 	if !ok {
-		logger.Error("cannot find KAFKA_TEST_BROKERS env variable")
-		os.Exit(1)
+		return fmt.Errorf("cannot find KAFKA_TEST_BROKERS env variable")
 	}
 
 	seeds := []string{connStr}
@@ -33,8 +38,7 @@ func main() {
 		kgo.SeedBrokers(seeds...),
 		kgo.AllowAutoTopicCreation())
 	if err != nil {
-		logger.Error("cannot create producer client", slog.Any("error", err))
-		os.Exit(1)
+		return fmt.Errorf("cannot create producer client: %v", err)
 	}
 	defer producerCl.Close()
 
@@ -96,4 +100,6 @@ func main() {
 	if err := g.Wait(); err != nil {
 		logger.Error("app failed", slog.Any("error", err))
 	}
+
+	return nil
 }
